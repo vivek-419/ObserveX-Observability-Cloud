@@ -1,0 +1,21 @@
+<nav class="navbar navbar-expand navbar-dark dashboard-navbar fixed-top">
+  <div class="container-fluid px-3 px-lg-4">
+    <button class="btn btn-link text-white d-lg-none p-0 me-3" type="button"
+      data-bs-toggle="offcanvas" data-bs-target="#dashboardSidebar" aria-label="Open navigation">
+      <i class="bi bi-list fs-3"></i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="/dashboard">
+      <span class="navbar-logo">OX</span><span>ObserveX</span>
+    </a>
+    <div class="d-flex align-items-center gap-3 ms-auto">
+      <div class="text-end d-none d-sm-block">
+        <div class="small fw-semibold text-white"><%= currentUser.name %></div>
+        <div class="navbar-role"><%= currentUser.role %></div>
+      </div>
+      <span class="user-avatar"><%= currentUser.name.charAt(0).toUpperCase() %></span>
+      <a class="btn btn-outline-light btn-sm d-none d-md-inline-flex" href="/logout">
+        <i class="bi bi-box-arrow-right me-1"></i> Logout
+      </a>
+    </div>
+  </div>
+</nav>

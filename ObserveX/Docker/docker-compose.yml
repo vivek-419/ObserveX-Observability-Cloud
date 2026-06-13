@@ -1,0 +1,55 @@
+# Local container orchestration for the application and MySQL services.
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: observex-db
+    restart: always
+    environment:
+      MYSQL_DATABASE: observex
+      MYSQL_USER: observex_app
+      MYSQL_PASSWORD: ObserveX_DB_123!
+      MYSQL_ROOT_PASSWORD: root_password_123!
+    ports:
+      - "3307:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+      - ../sql/observex.sql:/docker-entrypoint-initdb.d/observex.sql
+    networks:
+      - observex-network
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: ..
+      dockerfile: Docker/Dockerfile
+    container_name: observex-app
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: observex_app
+      DB_PASSWORD: ObserveX_DB_123!
+      DB_NAME: observex
+      SESSION_SECRET: production-secure-session-secret-here
+    networks:
+      - observex-network
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
+
+networks:
+  observex-network:
+    driver: bridge

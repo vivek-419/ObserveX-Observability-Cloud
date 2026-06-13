@@ -1,0 +1,55 @@
+<aside class="offcanvas-lg offcanvas-start dashboard-sidebar" tabindex="-1"
+  id="dashboardSidebar" aria-labelledby="dashboardSidebarLabel">
+  <div class="offcanvas-header border-bottom d-lg-none">
+    <h2 class="offcanvas-title h5" id="dashboardSidebarLabel">ObserveX Menu</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#dashboardSidebar"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column p-3">
+    <p class="sidebar-label">Operations</p>
+    <nav class="nav nav-pills flex-column gap-1">
+      <a class="nav-link <%= activePage === 'dashboard' ? 'active' : '' %>" href="/dashboard">
+        <i class="bi bi-grid-1x2-fill"></i> Dashboard
+      </a>
+      <% if (currentUser.role === 'Admin' || currentUser.role === 'Operator') { %>
+        <a class="nav-link <%= activePage === 'servers' ? 'active' : '' %>" href="/servers">
+          <i class="bi bi-hdd-rack"></i> Infrastructure
+        </a>
+      <% } %>
+      <% if (currentUser.role === 'Admin' || currentUser.role === 'Manager') { %>
+        <a class="nav-link <%= activePage === 'alerts' ? 'active' : '' %>" href="/alerts">
+          <i class="bi bi-bell"></i> Alerts
+        </a>
+      <% } %>
+      <% if (currentUser.role === 'Admin' || currentUser.role === 'Operator') { %>
+        <a class="nav-link <%= activePage === 'incidents' ? 'active' : '' %>" href="/incidents">
+          <i class="bi bi-exclamation-octagon"></i> Incidents
+        </a>
+      <% } %>
+      <% if (currentUser.role === 'Admin' || currentUser.role === 'Manager') { %>
+        <a class="nav-link <%= activePage === 'reports' ? 'active' : '' %>" href="/reports">
+          <i class="bi bi-bar-chart-line"></i> Reports
+        </a>
+      <% } %>
+    </nav>
+    <% if (currentUser.role === 'Admin') { %>
+      <p class="sidebar-label mt-4">Administration</p>
+      <nav class="nav nav-pills flex-column gap-1">
+        <a class="nav-link <%= activePage === 'team' ? 'active' : '' %>" href="/team">
+          <i class="bi bi-people"></i> Team
+        </a>
+        <a class="nav-link <%= activePage === 'settings' ? 'active' : '' %>" href="/settings">
+          <i class="bi bi-gear"></i> Settings
+        </a>
+      </nav>
+    <% } %>
+    <div class="sidebar-status mt-auto">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <span class="status-pulse"></span><span class="small fw-semibold">Platform operational</span>
+      </div>
+      <p class="small text-secondary mb-0">MySQL-backed monitoring</p>
+    </div>
+    <a class="btn btn-outline-secondary btn-sm d-md-none mt-3" href="/logout">
+      <i class="bi bi-box-arrow-right me-1"></i> Logout
+    </a>
+  </div>
+</aside>
